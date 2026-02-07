@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dla mojej myszki ❤️</title>
+<style>
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: #0b1e3d;
+color: #ffffff;
+margin: 0;
+padding: 20px;
+text-align: center;
+line-height: 1.6;
+background-image: radial-gradient(white 1px, transparent 1px),
+radial-gradient(white 1px, transparent 1px);
+background-size: 30px 30px;
+background-position: 0 0, 15px 15px;
+}
+.container {
+max-width: 600px;
+background: #0b1e3d;
+margin: 0 auto;
+border-radius: 20px;
+padding: 25px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+h1 { color: #ffffff; margin-bottom: 5px; }
+.subtitle { color: #ffffff; font-size: 0.9em; margin-bottom: 25px; }
+.heart-icon { font-size: 50px; animation: heartbeat 1.5s infinite; display: block; margin: 0 auto 10px; color: #ff4d6d; }
+@keyframes heartbeat {
+0% { transform: scale(1); }
+50% { transform: scale(1.15); }
+100% { transform: scale(1); }
+}
+
+.timer-box {
+background: linear-gradient(135deg, #1a2b4c 0%, #0b1e3d 100%);
+padding: 20px;
+border-radius: 15px;
+margin: 20px 0;
+border: 2px solid #ffffff;
+box-shadow: 0 4px 10px rgba(255,77,109,0.1);
+}
+.timer-title { font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; color: #ffffff; }
+.timer-numbers {
+font-size: 22px;
+font-weight: bold;
+color: #ff4d6d;
+margin-top: 5px;
+}
+
+.memory {
+margin: 35px 0;
+padding-bottom: 25px;
+border-bottom: 2px dashed #ffffff;
+}
+.memory:last-child { border-bottom: none; }
+.memory img {
+width: 100%;
+border-radius: 12px;
+margin-top: 10px;
+box-shadow: 0 4px 8px rgba(255,77,109,0.2);
+min-height: 200px;
+object-fit: cover;
+background-color: #0b1e3d;
+}
+.memory-title {
+background: #ff4d6d;
+color: white;
+padding: 6px 15px;
+border-radius: 20px;
+font-size: 0.95em;
+display: inline-block;
+margin-bottom: 8px;
+font-weight: bold;
+}
+.memory p {
+color: #ffffff;
+font-size: 1em;
+}
+
+.quiz-section { margin-top: 40px; text-align: left; }
+.quiz-header { text-align: center; color: #ffffff; margin-bottom: 20px; }
+
+.question {
+background: #001133;
+border: 2px solid #ffffff;
+border-radius: 12px;
+padding: 15px;
+margin-bottom: 12px;
+cursor: pointer;
+transition: 0.3s;
+position: relative;
+color: #ffffff;
+}
+.question:hover { background: #002266; transform: translateY(-2px); }
+.question-text { font-weight: 600; padding-right: 20px; }
+.answer {
+display: none;
+margin-top: 10px;
+padding-top: 10px;
+border-top: 1px solid #ffffff;
+color: #ff4d6d;
+font-weight: bold;
+}
+.active .answer { display: block; animation: fadeIn 0.5s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.answer-input {
+width: 100%;
+padding: 8px;
+border-radius: 8px;
+border: 1px solid #ffffff;
+margin-top: 5px;
+background: #0b1e3d;
+color: #ffffff;
+}
+
+.footer { font-size: 12px; color: #aaa; margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<div class="heart-icon">❤️</div>
+
+<h1>Mój mały smrodzie</h1>
+<div class="subtitle">od twojej księżniczki</div>
+
+<div class="timer-box">
+<div class="timer-title">Jesteśmy razem już:</div>
+<div class="timer-numbers" id="timer">Liczenie...</div>
+</div>
+
+<div class="quiz-section">
+<h2 class="quiz-header">Sprawdźmy, czy pamiętasz...</h2>
+
+<div class="question" onclick="toggleAnswer(this)">
+<div class="question-text">1. Gdzie się poznaliśmy?</div>
+<input type="text" class="answer-input" placeholder="Twoja odpowiedź" oninput="checkAnswer(this,'Wiedeń')">
+<div class="answer" id="ans1"></div>
+</div>
+
+<div class="question" onclick="toggleAnswer(this)">
+<div class="question-text">2. Kiedy wyszliśmy na naszą pierwszą randkę?</div>
+<input type="text" class="answer-input" placeholder="Twoja odpowiedź" oninput="checkAnswer(this,'14 luty 2025')">
+<div class="answer" id="ans2"></div>
+</div>
+
+<div class="question" onclick="toggleAnswer(this)">
+<div class="question-text">3. Kiedy się poznaliśmy?</div>
+<input type="text" class="answer-input" placeholder="Twoja odpowiedź" oninput="checkAnswer(this,'02.12')">
+<div class="answer" id="ans3"></div>
+</div>
+
+<div class="question" onclick="toggleAnswer(this)">
+<div class="question-text">4. Mój ulubiony prezent od Ciebie?</div>
+<input type="text" class="answer-input" placeholder="Twoja odpowiedź" oninput="checkAnswer(this,'Tadeusz')">
+<div class="answer" id="ans4"></div>
+</div>
+</div>
+
+<hr style="border: 0; border-top: 1px solid #eee; margin: 40px 0;">
+
+<h2 style="color: #ffffff;">Nasze Wspomnienia</h2>
+
+<div class="memory">
+<div class="memory-title">Pierwszy wspólny wyjazd</div>
+<p>Najcudowniejsze pięć dni z Tobą we Włoszech 🇮🇹</p>
+<img src="https://i.postimg.cc/GppfDxTb/IMG-9670.jpg" alt="Włochy">
+</div>
+
+<div class="memory">
+<div class="memory-title">Pierwsza randka</div>
+<p>Byłam najszczęśliwsza na świecie i nigdy nie zapomnę tego dnia ❤️</p>
+<img src="https://i.postimg.cc/vmK7Drdv/IMG-3244.jpg" alt="Randka">
+</div>
+
+<div class="memory">
+<div class="memory-title">Pierwszy Sylwester</div>
+<p>Już wtedy obydwoje byliśmy pewni, że prędzej czy później będziemy razem ✨</p>
+<img src="https://i.postimg.cc/7LqskMnC/IMG-0278.jpg" alt="Sylwester">
+</div>
+
+<div class="footer">
+Kocham Cię! Twoja księżniczka ❤️ | Walentynki 2026
+</div>
+</div>
+
+<script>
+const startDate = new Date(2025,1,15);
+
+function updateTimer(){
+const now = new Date();
+const diff = now - startDate;
+if(diff<0){document.getElementById("timer").innerHTML="To dopiero przed nami! ❤️"; return;}
+const days=Math.floor(diff/(1000*60*60*24));
+const hours=Math.floor((diff/(1000*60*60))%24);
+const minutes=Math.floor((diff/(1000*60))%60);
+const seconds=Math.floor((diff/1000)%60);
+document.getElementById("timer").innerHTML=
+days+" dni, "+hours+" godz. <br>"+minutes+" min "+seconds+" sek";
+}
+setInterval(updateTimer,1000);
+updateTimer();
+
+function toggleAnswer(element){element.classList.toggle("active");}
+
+function checkAnswer(input,correct){
+const ansDiv=input.nextElementSibling;
+if(input.value.trim().toLowerCase()===correct.toLowerCase()){
+ansDiv.innerHTML="✅ Brawo!";
+ansDiv.style.color="#00ff00";
+}else{ansDiv.innerHTML="";}
+}
+</script>
+
+</body>
+</html>
